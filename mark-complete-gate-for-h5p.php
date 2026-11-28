@@ -3,7 +3,7 @@
  * Plugin Name:       AIKellogg Mark Complete Gate
  * Plugin URI:        https://aikellogg.com/#/mark-complete-gate
  * Description:       On LearnDash lessons and topics with H5P content, the Mark Complete button stays locked until the learner has completed every H5P activity on the page.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  h5p
@@ -21,7 +21,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MCGH_VERSION', '1.1.3' );
+define( 'MCGH_VERSION', '1.1.4' );
+
+/**
+ * Under the plugin's name on the Plugins screen: rate it, and where to get help.
+ */
+add_filter(
+	'plugin_row_meta',
+	function ( $links, $file ) {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$links[] = '<a href="https://wordpress.org/support/plugin/aikellogg-mark-complete-gate/reviews/#new-post" target="_blank" rel="noopener">&#9733; ' . esc_html__( 'Rate it on WordPress.org', 'aikellogg-mark-complete-gate' ) . '</a>';
+			$links[] = '<a href="https://wordpress.org/support/plugin/aikellogg-mark-complete-gate/" target="_blank" rel="noopener">' . esc_html__( 'Get help', 'aikellogg-mark-complete-gate' ) . '</a>';
+		}
+		return $links;
+	},
+	10,
+	2
+);
 
 /**
  * The post types whose pages have LearnDash's Mark Complete button: lessons and topics (filterable).

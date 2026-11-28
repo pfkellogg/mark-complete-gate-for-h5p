@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: h5p
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ It's a convenience, not a lock the server enforces: see "Good to know" above.
 3. The shortcode in the block editor: `[mark_complete_gate ignore="3"]`.
 
 == Changelog ==
+
+= 1.1.4 =
+* Links to rate the plugin and to get help, under its name on the Plugins screen.
 
 = 1.1.3 =
 * Fixed: unlocking the button could undo other locks on it, such as LearnDash's forced lesson timer or another plugin's. The gate now takes away only its own lock.
